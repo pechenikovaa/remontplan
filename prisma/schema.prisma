@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(cuid())
+  name           String          @db.VarChar(100)
+  email          String          @unique @db.VarChar(255)
+  passwordHash   String          @db.VarChar(255)
+  createdAt      DateTime        @default(now())
+  favorites      FavoriteInterior[]
+  placeFavorites FavoritePlace[]
+}
+
+model Interior {
+  id          String             @id @default(cuid())
+  title       String             @db.VarChar(150)
+  description String             @db.Text
+  imageUrl    String             @db.VarChar(500)
+  createdAt   DateTime           @default(now())
+  favorites   FavoriteInterior[]
+}
+
+model FavoriteInterior {
+  userId     String
+  interiorId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  interior Interior @relation(fields: [interiorId], references: [id], onDelete: Cascade)
+
+  @@id([userId, interiorId])
+  @@index([interiorId])
+}
+
+model Place {
+  id        String          @id @db.VarChar(50)
+  title     String          @db.VarChar(150)
+  summary   String          @db.Text
+  area      Int
+  address   String          @db.VarChar(255)
+  imageUrl  String          @db.VarChar(500)
+  imageAlt  String          @db.VarChar(255)
+  latitude  Decimal         @db.Decimal(9, 6)
+  longitude Decimal         @db.Decimal(9, 6)
+  createdAt DateTime        @default(now())
+  favorites FavoritePlace[]
+}
+
+model FavoritePlace {
+  userId    String
+  placeId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, placeId])
+  @@index([placeId])
+}

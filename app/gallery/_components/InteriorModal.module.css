@@ -1,0 +1,152 @@
+
+/* Затемняющий фон вокруг модального окна */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Основной блок модального окна */
+.modal {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Контейнер кнопки закрытия, закреплённый при прокрутке */
+.closeButtonWrap {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  overflow: visible;
+}
+
+/* Кнопка закрытия модального окна */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 12px 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Изменение внешнего вида кнопки при наведении */
+.closeButton:hover {
+  background: var(--color-bg);
+}
+
+/* Контейнер изображения интерьерного стиля */
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 36 / 19;
+  overflow: hidden;
+}
+
+/* Изображение заполняет контейнер без искажения пропорций */
+.image {
+  object-fit: cover;
+}
+
+/* Текстовая часть модального окна */
+.content {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* Заголовок интерьерного стиля */
+.content h2 {
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font-size: 22px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Описание интерьерного стиля */
+.content p {
+  margin: 0 0 20px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Контейнер элементов управления */
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Кнопка добавления или удаления из избранного */
+.favoriteButton {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #252525;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Ссылка для перехода на страницу авторизации */
+.loginLink {
+  display: inline-block;
+  color: #333;
+  text-decoration: underline;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Видимое выделение интерактивных элементов при перемещении клавишей Tab */
+.closeButton:focus-visible,
+.favoriteButton:focus-visible,
+.loginLink:focus-visible {
+  outline: 3px solid #8bad96;
+  outline-offset: 3px;
+}
+
+/* Адаптация модального окна для небольших экранов */
+@media (max-width: 600px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .imageWrap {
+    aspect-ratio: 351 / 240;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .content h2 {
+    font-size: 20px;
+  }
+}

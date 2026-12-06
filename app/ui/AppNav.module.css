@@ -1,0 +1,281 @@
+
+/* Верхняя панель навигации */
+.header {
+  position: relative;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 16px 32px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Кнопка открытия бургер-меню */
+.burgerButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Изменение фона кнопки при наведении */
+.burgerButton:hover {
+  background: var(--color-accent-hover);
+  color: #fff;
+  transform: none;
+}
+
+/* Полоски значка бургер-меню */
+.burgerButton span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: background-color 0.2s ease;
+}
+
+/* Изменение цвета полосок при наведении */
+.burgerButton:hover span {
+  background: #b8b8b8;
+}
+
+/* Затемнённый фон */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1003;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Выдвижная панель навигационного меню */
+.navContent {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1004;
+  display: flex;
+  flex-direction: column;
+
+  /* Панель может занимать всю ширину телефона */
+  width: 100%;
+
+  /* На широких экранах ширина ограничивается */
+  max-width: 420px;
+
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+
+  box-sizing: border-box;
+  padding: 24px;
+
+  /* При нехватке высоты прокручивается содержимое панели */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: #fff;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+
+  transform: translateX(105%);
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* Открытое состояние панели */
+.navContentOpen {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Заголовок меню и кнопка закрытия */
+.menuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-bottom: 28px;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Кнопка закрытия меню */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-text);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Изменение внешнего вида кнопки при наведении */
+.closeButton:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+  transform: none;
+}
+
+/* Список ссылок */
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ссылка навигационного меню */
+.navLink {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 9px;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Изменение фона ссылки при наведении */
+.navLink:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Ссылка активной страницы */
+.activeLink {
+  background: #e9f0e9;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.activeLink:hover {
+  background: #e9f0e9;
+  color: var(--color-accent);
+}
+
+/* Нижняя часть меню с данными учётной записи */
+.accountArea {
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Ссылка авторизации */
+.loginLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Изменение ссылки авторизации при наведении */
+.loginLink:hover {
+  background: var(--color-accent-hover);
+  color: #fff;
+}
+
+/* Информация об авторизованном пользователе */
+.authSummary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Кнопка выхода */
+.accountButton {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Видимое выделение интерактивных элементов при работе с клавиатурой */
+.burgerButton:focus-visible,
+.closeButton:focus-visible,
+.navLink:focus-visible,
+.loginLink:focus-visible,
+.accountButton:focus-visible {
+  outline: 3px solid #8bad96;
+  outline-offset: 3px;
+}
+
+/* Адаптация верхней панели для небольших экранов */
+@media (max-width: 600px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .navContent {
+    padding: 20px;
+  }
+}
+
+/* Уменьшенные отступы при небольшой высоте экрана */
+@media (max-height: 500px) {
+  .navContent {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .menuHeader {
+    margin-bottom: 12px;
+  }
+
+  .accountArea {
+    padding-top: 12px;
+  }
+}
+
+/* Учитываем настройки пользователя по уменьшению анимации */
+@media (prefers-reduced-motion: reduce) {
+  .burgerButton,
+  .burgerButton span,
+  .navContent,
+  .navLink {
+    transition: none;
+  }
+}

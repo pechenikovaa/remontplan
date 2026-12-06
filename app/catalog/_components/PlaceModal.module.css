@@ -1,0 +1,136 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Основной блок окна */
+.modal {
+  position: relative;
+  width: min(650px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* Кнопка закрытия */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 12px 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-text);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.closeButtonWrap {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  overflow: visible;
+}
+
+/* Контейнер фотографии проекта */
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 13 / 6;
+  overflow: hidden;
+}
+
+/* Изображение заполняет контейнер */
+.image {
+  object-fit: cover;
+}
+
+/* Текстовая часть */
+.content {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.content h2 {
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.content p {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Кнопка избранного */
+.favoriteButton {
+  margin-top: 12px;
+}
+
+/* Ссылка для гостя */
+.loginLink {
+  display: inline-block;
+  margin-top: 0;
+  color: #333;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.loginLink:hover {
+  color: #777;
+  text-decoration: underline;
+}
+
+/* Адаптация для небольших экранов */
+@media (max-width: 600px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .imageWrap {
+    aspect-ratio: 351 / 220;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .content h2 {
+    font-size: 20px;
+  }
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

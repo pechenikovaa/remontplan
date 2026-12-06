@@ -1,0 +1,92 @@
+
+/* Автоматически размещаем карточки в доступном пространстве */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 28px;
+  margin-top: 32px;
+  min-width: 0;
+}
+
+/* Карточка интерьерного стиля */
+.galleryCard {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: #252a27;
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Эффект наведения только для устройств с мышью или тачпадом */
+@media (hover: hover) and (pointer: fine) {
+  .galleryCard:hover {
+    background: #fff;
+    color: #252a27;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(35, 50, 40, 0.1);
+  }
+}
+
+/* Видимое выделение карточки при перемещении клавишей Tab */
+.galleryCard:focus-visible {
+  outline: 3px solid #8bad96;
+  outline-offset: 3px;
+}
+
+/* Заголовок карточки */
+.galleryCardTitle {
+  display: block;
+  margin: 18px 0 8px;
+  color: #252a27;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Описание карточки */
+.galleryCardDescription {
+  display: block;
+  color: #737b75;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Контейнер задаёт пропорции и область для адаптивного изображения */
+.galleryCardImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Изображение заполняет контейнер без искажения пропорций */
+.galleryCardImage {
+  object-fit: cover;
+}
+
+/* Учитываем настройки пользователя по уменьшению анимации */
+@media (prefers-reduced-motion: reduce) {
+  .galleryCard {
+    transition: none;
+  }
+}
